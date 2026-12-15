@@ -309,18 +309,43 @@
   }
   .posters { display: flex; flex-direction: column; gap: 16px; }
   .poster-card {
+    position: relative;
+    overflow: hidden;
     padding: 6px;
     border-radius: 18px;
     background: rgba(255, 255, 255, .92);
     border: 1px solid rgba(12, 40, 80, .06);
     box-shadow: 0 8px 24px rgba(12, 40, 80, .08);
   }
+  .poster-card::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #eef2f8 25%, #f7f9fc 37%, #eef2f8 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.5s ease infinite;
+  }
+  .poster-card.loaded::before {
+    opacity: 0;
+    visibility: hidden;
+  }
   .poster {
+    position: relative;
+    z-index: 1;
     width: 100%;
+    height: auto;
     display: block;
     border-radius: 13px;
     cursor: zoom-in;
     background: #eef2f8;
+    opacity: 0;
+    transition: opacity .28s ease;
+  }
+  .poster-card.loaded .poster { opacity: 1; }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
   }
   .foot-hint {
     text-align: center;
@@ -380,6 +405,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .view, .bank-card { animation: none; }
+    .poster-card::before { animation: none; }
   }
 </style>
 </head>
@@ -422,7 +448,7 @@
 
 <script>
 (function () {
-  var BANKS = [{"name": "中国工商银行", "images": ["assets/bank_0/1.webp", "assets/bank_0/2.webp", "assets/bank_0/3.webp"]}, {"name": "中国工商银行2", "images": ["assets/bank_1/1.webp", "assets/bank_1/2.webp", "assets/bank_1/3.webp"]}, {"name": "中国邮政储蓄银行", "images": ["assets/bank_2/1.webp", "assets/bank_2/2.webp", "assets/bank_2/3.webp"]}, {"name": "农商银行", "images": ["assets/bank_3/1.webp", "assets/bank_3/2.webp"]}, {"name": "成都银行", "images": ["assets/bank_4/1.webp", "assets/bank_4/2.webp", "assets/bank_4/3.webp"]}];
+  var BANKS = [{"name": "中国工商银行", "images": [{"src": "assets/bank_0/1.webp", "w": 382, "h": 976}, {"src": "assets/bank_0/2.webp", "w": 384, "h": 976}, {"src": "assets/bank_0/3.webp", "w": 385, "h": 976}]}, {"name": "中国工商银行2", "images": [{"src": "assets/bank_1/1.webp", "w": 382, "h": 976}, {"src": "assets/bank_1/2.webp", "w": 384, "h": 976}, {"src": "assets/bank_1/3.webp", "w": 385, "h": 976}]}, {"name": "中国邮政储蓄银行", "images": [{"src": "assets/bank_2/1.webp", "w": 800, "h": 1801}, {"src": "assets/bank_2/2.webp", "w": 800, "h": 1801}, {"src": "assets/bank_2/3.webp", "w": 800, "h": 1801}]}, {"name": "农商银行", "images": [{"src": "assets/bank_3/1.webp", "w": 800, "h": 1801}, {"src": "assets/bank_3/2.webp", "w": 384, "h": 976}]}, {"name": "成都银行", "images": [{"src": "assets/bank_4/1.webp", "w": 800, "h": 1801}, {"src": "assets/bank_4/2.webp", "w": 800, "h": 1801}, {"src": "assets/bank_4/3.webp", "w": 800, "h": 1801}]}];
   var BRAND_TITLE = '产聚蓉城·资融制造';
   var PALETTES = [
     ['#b3122f', '#e04a5f'],
@@ -505,17 +531,25 @@
     setHeader(bank.name);
     detailHead.textContent = '共 ' + bank.images.length + ' 款融资产品';
     postersEl.innerHTML = '';
-    bank.images.forEach(function (src, i) {
+    bank.images.forEach(function (item, i) {
+      var src = item.src;
       var card = document.createElement('div');
       card.className = 'poster-card';
       var img = document.createElement('img');
       img.className = 'poster';
-      img.src = src;
+      if (item.w && item.h) {
+        img.width = item.w;
+        img.height = item.h;
+      }
       img.alt = bank.name + ' 融资产品 ' + (i + 1);
-      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.loading = 'eager';
+      img.addEventListener('load', function () { card.classList.add('loaded'); });
+      img.addEventListener('error', function () { card.classList.add('loaded'); });
       img.addEventListener('click', function () { openLightbox(src, img.alt); });
+      img.src = src;
       card.appendChild(img);
       postersEl.appendChild(card);
+      if (img.complete && img.naturalWidth) card.classList.add('loaded');
     });
     window.scrollTo(0, 0);
   }
