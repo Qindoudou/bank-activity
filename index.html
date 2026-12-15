@@ -4,179 +4,461 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="format-detection" content="telephone=no">
-<title>银行活动宣传</title>
+<meta name="theme-color" content="#0c2850">
+<title>产聚蓉城·资融制造</title>
 <style>
   :root {
-    --bg: #f5f6f8;
+    --bg: #f4f6fb;
     --card: #ffffff;
-    --text: #1f2329;
-    --sub: #86909c;
-    --radius: 16px;
+    --ink: #14233b;
+    --sub: #76839a;
+    --navy: #0c2850;
+    --gold: #d8b46a;
+    --line: rgba(12, 40, 80, .08);
+    --radius: 20px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
   html, body { margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    -webkit-text-size-adjust: 100%;
     min-height: 100vh;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background:
+      radial-gradient(1000px 520px at 105% -8%, rgba(216, 180, 106, .16), transparent 62%),
+      radial-gradient(900px 520px at -12% 8%, rgba(23, 69, 127, .12), transparent 58%),
+      var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(12, 40, 80, .035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(12, 40, 80, .035) 1px, transparent 1px);
+    background-size: 30px 30px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 62%);
   }
   .page {
+    position: relative;
+    z-index: 1;
     max-width: 640px;
     margin: 0 auto;
     min-height: 100vh;
-    padding: 0 16px calc(32px + env(safe-area-inset-bottom));
+    padding: 0 18px calc(36px + env(safe-area-inset-bottom));
   }
   .topbar {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 60px;
+    margin: 0 -18px;
+    padding: 0 18px;
+    background: rgba(244, 246, 251, .84);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid rgba(12, 40, 80, .05);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .brand-mark {
+    position: relative;
+    flex: 0 0 auto;
+    width: 26px;
+    height: 26px;
+    border-radius: 9px;
+    background: linear-gradient(145deg, #e2c27f 0%, #b88e42 100%);
+    box-shadow: 0 4px 10px rgba(184, 142, 66, .28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-mark::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 2px solid rgba(255, 255, 255, .92);
+    transform: rotate(45deg);
+    border-radius: 2px;
+  }
+  .brand-mark::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #fff;
+  }
+  .topbar h1 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .back-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(12, 40, 80, .10);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(12, 40, 80, .06);
+  }
+  .back-btn[hidden] { display: none; }
+  .back-btn svg { width: 17px; height: 17px; }
+  .view { animation: viewIn .26s ease both; }
+  .view[hidden] { display: none; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero-card {
+    position: relative;
+    overflow: hidden;
+    margin-top: 14px;
+    padding: 24px 22px 22px;
+    border-radius: 24px;
+    color: #fff;
+    background: linear-gradient(135deg, #081f3f 0%, #0f3160 52%, #1a4a82 100%);
+    box-shadow: 0 18px 40px rgba(10, 36, 72, .26);
+  }
+  .hero-card::before {
+    content: "";
+    position: absolute;
+    right: -70px;
+    top: -90px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .10);
+    box-shadow: 0 0 0 26px rgba(255, 255, 255, .025), 0 0 0 56px rgba(255, 255, 255, .018);
+  }
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    left: -50px;
+    bottom: -100px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(216, 180, 106, .28) 0%, transparent 68%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #f0d99f;
+  }
+  .hero-eyebrow::before {
+    content: "";
+    width: 18px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e8ce8b);
+  }
+  .hero-card h2 {
+    margin: 12px 0 8px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  .hero-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, .74);
+  }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .hero-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .09);
+    border: 1px solid rgba(255, 255, 255, .14);
+    font-size: 12px;
+    color: rgba(255, 255, 255, .88);
+  }
+  .hero-chip b { font-weight: 700; color: #fff; }
+  .section-label {
     display: flex;
     align-items: center;
     gap: 8px;
-    height: 56px;
-    margin: 0 -16px;
-    padding: 0 16px;
-    background: rgba(245, 246, 248, .92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    margin: 24px 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    color: var(--sub);
   }
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 16px;
-    padding: 8px 6px 8px 0;
-    cursor: pointer;
-    font-family: inherit;
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(12, 40, 80, .12), transparent);
   }
-  .back-btn[hidden] { display: none; }
-  .topbar h1 { font-size: 18px; font-weight: 600; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .hero { padding: 8px 4px 20px; }
-  .hero h2 { margin: 0 0 6px; font-size: 24px; font-weight: 700; letter-spacing: .5px; }
-  .hero p { margin: 0; color: var(--sub); font-size: 14px; }
   .bank-list { display: flex; flex-direction: column; gap: 14px; }
   .bank-card {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
     width: 100%;
-    border: 0;
-    text-align: left;
-    cursor: pointer;
+    border: 1px solid rgba(12, 40, 80, .05);
     background: var(--card);
     border-radius: var(--radius);
-    padding: 16px;
+    padding: 17px 16px;
+    text-align: left;
     font-family: inherit;
-    color: var(--text);
-    box-shadow: 0 2px 10px rgba(31, 35, 41, .06);
-    transition: transform .12s ease;
+    color: var(--ink);
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(12, 40, 80, .06);
+    transition: transform .16s ease, box-shadow .16s ease;
+    overflow: hidden;
+    animation: cardIn .34s ease both;
+    animation-delay: calc(var(--i, 0) * 55ms);
   }
-  .bank-card:active { transform: scale(.985); }
+  .bank-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 16px;
+    bottom: 16px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, var(--c1), var(--c2));
+    opacity: .9;
+  }
+  .bank-card:active {
+    transform: scale(.985);
+    box-shadow: 0 4px 14px rgba(12, 40, 80, .05);
+  }
   .bank-badge {
     flex: 0 0 auto;
     width: 52px;
     height: 52px;
-    border-radius: 14px;
+    border-radius: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #fff;
-    font-size: 24px;
-    font-weight: 700;
+    font-size: 21px;
+    font-weight: 800;
+    background: linear-gradient(140deg, var(--c1), var(--c2));
+    box-shadow: 0 8px 16px rgba(12, 40, 80, .14);
   }
   .bank-info { flex: 1; min-width: 0; }
-  .bank-name { display: block; font-size: 17px; font-weight: 600; margin: 0 0 4px; }
-  .bank-meta { display: block; font-size: 13px; color: var(--sub); margin: 0; }
-  .arrow { color: #c9cdd4; font-size: 22px; line-height: 1; flex: 0 0 auto; }
-  .view { animation: fadeIn .18s ease; }
-  .view[hidden] { display: none; }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: none; }
+  .bank-name {
+    display: block;
+    margin: 0 0 5px;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
   }
-  .posters { display: flex; flex-direction: column; gap: 14px; padding-bottom: 8px; }
+  .bank-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--sub);
+  }
+  .bank-meta::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--c1);
+    opacity: .75;
+  }
+  .arrow {
+    flex: 0 0 auto;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--c1);
+    background: #f2f5fa;
+  }
+  .arrow svg { width: 15px; height: 15px; }
+  .detail-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 18px 4px 14px;
+    color: var(--sub);
+    font-size: 13px;
+  }
+  .detail-head::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 0 4px rgba(216, 180, 106, .16);
+  }
+  .detail-head::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(12, 40, 80, .10), transparent);
+  }
+  .posters { display: flex; flex-direction: column; gap: 16px; }
+  .poster-card {
+    padding: 6px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid rgba(12, 40, 80, .06);
+    box-shadow: 0 8px 24px rgba(12, 40, 80, .08);
+  }
   .poster {
     width: 100%;
     display: block;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 2px 10px rgba(31, 35, 41, .08);
+    border-radius: 13px;
     cursor: zoom-in;
+    background: #eef2f8;
   }
-  .foot-hint { text-align: center; color: var(--sub); font-size: 12px; margin: 18px 0 0; }
+  .foot-hint {
+    text-align: center;
+    color: var(--sub);
+    font-size: 12px;
+    margin: 20px 0 0;
+    letter-spacing: .5px;
+  }
   .lightbox {
     position: fixed;
     inset: 0;
     z-index: 100;
-    background: rgba(0, 0, 0, .92);
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 12px;
+    gap: 12px;
+    padding: 14px;
+    background: rgba(4, 10, 22, .94);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
   }
   .lightbox[hidden] { display: none; }
-  .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+  .lightbox img {
+    max-width: 100%;
+    max-height: calc(100vh - 90px);
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+  }
+  .lightbox-hint { color: rgba(255, 255, 255, .55); font-size: 12px; letter-spacing: .5px; }
   .lightbox-close {
     position: absolute;
-    top: 10px;
-    right: 12px;
+    top: calc(12px + env(safe-area-inset-top));
+    right: 14px;
     width: 40px;
     height: 40px;
-    border: 0;
+    border: 1px solid rgba(255, 255, 255, .18);
     border-radius: 50%;
-    background: rgba(255, 255, 255, .16);
+    background: rgba(255, 255, 255, .10);
     color: #fff;
-    font-size: 26px;
+    font-size: 24px;
     line-height: 1;
-    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    cursor: pointer;
+  }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (min-width: 520px) {
+    .hero-card { padding: 28px 26px 26px; }
+    .hero-card h2 { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .view, .bank-card { animation: none; }
   }
 </style>
 </head>
 <body>
 <div class="page">
   <header class="topbar">
-    <button class="back-btn" id="backBtn" type="button" hidden>‹ 返回</button>
-    <h1 id="title">银行活动宣传</h1>
-  </header>
-  <section id="homeView" class="view">
-    <div class="hero">
-      <h2>选择银行</h2>
-      <p>点击下方银行，查看该银行的活动宣传图</p>
+    <button class="back-btn" id="backBtn" type="button" aria-label="返回" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <h1 id="title">产聚蓉城·资融制造</h1>
     </div>
+  </header>
+
+  <section id="homeView" class="view">
+    <div class="hero-card">
+      <div class="hero-content">
+        <span class="hero-eyebrow">产业金融 · 融资服务</span>
+        <h2>选择银行</h2>
+        <p>选择下方银行，查看该银行的融资产品</p>
+        <div class="hero-meta" id="heroMeta"></div>
+      </div>
+    </div>
+    <div class="section-label">合作银行</div>
     <div class="bank-list" id="bankList"></div>
   </section>
+
   <section id="bankView" class="view" hidden>
+    <div class="detail-head" id="detailHead"></div>
     <div class="posters" id="posters"></div>
     <p class="foot-hint">点击图片可查看大图</p>
   </section>
 </div>
+
 <div class="lightbox" id="lightbox" hidden>
   <img id="lightboxImg" alt="">
+  <span class="lightbox-hint">轻触任意处关闭</span>
   <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">×</button>
 </div>
+
 <script>
 (function () {
   var BANKS = [{"name": "中国工商银行", "images": ["assets/bank_0/1.webp", "assets/bank_0/2.webp", "assets/bank_0/3.webp"]}, {"name": "中国邮政储蓄银行", "images": ["assets/bank_1/1.webp", "assets/bank_1/2.webp", "assets/bank_1/3.webp"]}, {"name": "成都银行", "images": ["assets/bank_2/1.webp", "assets/bank_2/2.webp", "assets/bank_2/3.webp"]}];
-  var COLORS = [
-    ['#c8102e', '#e63b4f'],
-    ['#007a33', '#1a9e52'],
-    ['#005bac', '#2f7fd6'],
-    ['#b45309', '#e08a1e'],
-    ['#6d28d9', '#8b5cf6']
+  var BRAND_TITLE = '产聚蓉城·资融制造';
+  var PALETTES = [
+    ['#b3122f', '#e04a5f'],
+    ['#0b7a3e', '#26a65b'],
+    ['#0b4f9c', '#2f7fd6'],
+    ['#a9560f', '#e08a1e'],
+    ['#5b3fb5', '#8b6ee6']
   ];
+  var GLYPHS = {
+    '中国工商银行': '工',
+    '中国邮政储蓄银行': '邮',
+    '成都银行': '成'
+  };
   var listEl = document.getElementById('bankList');
   var homeView = document.getElementById('homeView');
   var bankView = document.getElementById('bankView');
   var postersEl = document.getElementById('posters');
   var backBtn = document.getElementById('backBtn');
   var titleEl = document.getElementById('title');
+  var detailHead = document.getElementById('detailHead');
+  var heroMeta = document.getElementById('heroMeta');
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
 
@@ -185,21 +467,37 @@
       return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
     });
   }
-  function initial(name) {
+  function glyphFor(name) {
+    if (GLYPHS[name]) return GLYPHS[name];
     var m = name.match(/[\u4e00-\u9fa5]/);
     return m ? m[0] : name.charAt(0);
   }
+  function setHeader(title) {
+    titleEl.textContent = title;
+    document.title = title;
+  }
+
+  var totalProducts = BANKS.reduce(function (n, bank) { return n + bank.images.length; }, 0);
+  heroMeta.innerHTML =
+    '<span class="hero-chip"><b>' + BANKS.length + '</b> 家银行</span>' +
+    '<span class="hero-chip"><b>' + totalProducts + '</b> 款融资产品</span>';
 
   BANKS.forEach(function (bank, i) {
+    var c = PALETTES[i % PALETTES.length];
     var btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'bank-card';
-    var c = COLORS[i % COLORS.length];
+    btn.style.setProperty('--c1', c[0]);
+    btn.style.setProperty('--c2', c[1]);
+    btn.style.setProperty('--i', String(i));
+    btn.setAttribute('aria-label', '查看' + bank.name + '的融资产品');
     btn.innerHTML =
-      '<span class="bank-badge" style="background:linear-gradient(135deg,' + c[0] + ',' + c[1] + ')">' + esc(initial(bank.name)) + '</span>' +
-      '<span class="bank-info"><span class="bank-name">' + esc(bank.name) + '</span>' +
-      '<span class="bank-meta">共 ' + bank.images.length + ' 张活动宣传图</span></span>' +
-      '<span class="arrow">›</span>';
+      '<span class="bank-badge">' + esc(glyphFor(bank.name)) + '</span>' +
+      '<span class="bank-info">' +
+        '<span class="bank-name">' + esc(bank.name) + '</span>' +
+        '<span class="bank-meta">共 ' + bank.images.length + ' 款融资产品</span>' +
+      '</span>' +
+      '<span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>';
     btn.addEventListener('click', function () { location.hash = '#bank-' + i; });
     listEl.appendChild(btn);
   });
@@ -212,24 +510,27 @@
       homeView.hidden = false;
       bankView.hidden = true;
       backBtn.hidden = true;
-      titleEl.textContent = '银行活动宣传';
-      document.title = '银行活动宣传';
+      setHeader(BRAND_TITLE);
       window.scrollTo(0, 0);
       return;
     }
     homeView.hidden = true;
     bankView.hidden = false;
     backBtn.hidden = false;
-    titleEl.textContent = bank.name;
-    document.title = bank.name + ' - 活动宣传';
+    setHeader(bank.name);
+    detailHead.textContent = '共 ' + bank.images.length + ' 款融资产品';
     postersEl.innerHTML = '';
     bank.images.forEach(function (src, i) {
+      var card = document.createElement('div');
+      card.className = 'poster-card';
       var img = document.createElement('img');
       img.className = 'poster';
       img.src = src;
-      img.alt = bank.name + ' 活动宣传图 ' + (i + 1);
+      img.alt = bank.name + ' 融资产品 ' + (i + 1);
+      img.loading = i === 0 ? 'eager' : 'lazy';
       img.addEventListener('click', function () { openLightbox(src, img.alt); });
-      postersEl.appendChild(img);
+      card.appendChild(img);
+      postersEl.appendChild(card);
     });
     window.scrollTo(0, 0);
   }
